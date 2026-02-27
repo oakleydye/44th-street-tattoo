@@ -1,10 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import HeroSection from '@/components/HeroSection'
-import ArtistCard from '@/components/ArtistCard'
+import ArtistCarousel from '@/components/ArtistCarousel'
 import TravisBarkerFeature from '@/components/TravisBarkerFeature'
-import ArrowRight from '@/components/icons/ArrowRight'
-import { artists } from '@/data/artists'
 
 export const metadata: Metadata = {
   title: "44th Street Tattoo | Premier Tattoo Shop in Logan, UT",
@@ -52,8 +50,6 @@ export const metadata: Metadata = {
 }
 
 export default function HomePage() {
-  const featuredArtists = artists.slice(0, 4)
-
   return (
     <>
       {/* 1. Hero */}
@@ -77,44 +73,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Featured Artists */}
-      <section className="bg-[#111111] py-24 px-6" aria-label="Featured artists">
-        <div className="max-w-7xl mx-auto">
-          {/* Section Heading */}
-          <h2
-            className="text-[36px] font-[600] uppercase tracking-wider text-[#F5F5F5] text-center mb-12"
-            style={{
-              fontFamily: 'var(--font-inter), Arial, sans-serif',
-              letterSpacing: '-0.01em',
-            }}
-          >
-            MEET THE STUDIO
-          </h2>
-
-          {/* 4-col artist grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {featuredArtists.map((artist, index) => (
-              <ArtistCard
-                key={artist.slug}
-                artist={artist}
-                priority={index < 4}
-              />
-            ))}
-          </div>
-
-          {/* View All Link */}
-          <div className="mt-12 text-center">
-            <Link
-              href="/artists"
-              className="inline-flex items-center gap-2 text-[14px] font-[500] text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors duration-200 group"
-              style={{ fontFamily: 'var(--font-inter), Arial, sans-serif' }}
-            >
-              VIEW ALL ARTISTS
-              <ArrowRight className="group-hover:translate-x-0.5 transition-transform duration-200" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* 3. Artist Carousel */}
+      <ArtistCarousel />
 
       {/* 4. Travis Barker Feature */}
       <TravisBarkerFeature />

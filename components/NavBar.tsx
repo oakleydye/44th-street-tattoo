@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 const navLinks = [
   { label: 'Artists', href: '/artists' },
@@ -13,6 +14,12 @@ const navLinks = [
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const isHome = pathname === '/'
+
+  // Logo is hidden on the homepage until the user scrolls past the hero.
+  // On all other pages it's always visible.
+  const logoVisible = !isHome || scrolled
 
   useEffect(() => {
     const threshold = window.innerHeight * 0.8
@@ -51,14 +58,23 @@ export default function NavBar() {
         }}
       >
         <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" onClick={closeMenu} className="flex-shrink-0">
+          {/* Logo — hidden on homepage until scrolled past hero */}
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="flex-shrink-0 transition-opacity duration-400"
+            style={{
+              opacity: logoVisible ? 1 : 0,
+              pointerEvents: logoVisible ? 'auto' : 'none',
+            }}
+          >
             <Image
               src="/logo_white.png"
               alt="44th Street Tattoo — Logan, UT tattoo and piercing studio"
-              height={40}
-              width={160}
+              height={400}
+              width={400}
               priority
+              className="h-14 w-auto"
             />
           </Link>
 

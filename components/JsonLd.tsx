@@ -38,7 +38,7 @@ export default function JsonLd() {
     ],
     sameAs: [
       'https://www.instagram.com/44thstreettattoo',
-      'https://www.facebook.com/44thstreettattoo',
+      'https://www.facebook.com/profile.php?id=61554511067119',
     ],
     hasMap: 'https://maps.google.com/?q=84+W+100+N+Logan+UT+84321',
     priceRange: '$$',

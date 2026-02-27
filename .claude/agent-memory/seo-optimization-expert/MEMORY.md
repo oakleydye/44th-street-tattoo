@@ -7,7 +7,7 @@
 - **Hours:** Monday–Saturday, 11am–6:30pm
 - **URL:** https://44thstreettattoo.com (placeholder — not yet live)
 - **Instagram:** @44thstreettattoo | https://www.instagram.com/44thstreettattoo
-- **Facebook:** https://www.facebook.com/44thstreettattoo
+- **Facebook:** https://www.facebook.com/profile.php?id=61554511067119
 
 ## Services
 Custom tattoos (all styles: traditional, realism, blackwork, Japanese irezumi, fine line, geometric,

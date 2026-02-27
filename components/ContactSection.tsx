@@ -81,7 +81,7 @@ export default function ContactSection() {
                   <Instagram />
                 </a>
                 <a
-                  href="https://www.facebook.com/44thstreettattoo"
+                  href="https://www.facebook.com/profile.php?id=61554511067119"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#A3A3A3] hover:text-[#F5F5F5] transition-colors duration-200"

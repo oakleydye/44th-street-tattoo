@@ -54,7 +54,7 @@ export default function HeroSection() {
     <section className="relative min-h-screen flex flex-col overflow-hidden bg-[#0A0A0A]" aria-label="Hero">
       {/* Background: team photo, grayscale */}
       <Image
-        src="/full_team.jpeg"
+        src="/logo_white.png"
         fill
         priority
         alt=""

@@ -119,16 +119,6 @@ export const artists: Artist[] = [
     gallery: [],
   },
   {
-    name: 'Dalton',
-    slug: 'dalton',
-    role: 'Tattoo Artist',
-    photo: '/dalton_edited.jpg',
-    instagram: 'https://www.instagram.com/ddegrafftattoo',
-    specialty: 'Detail & Versatile',
-    bio: 'Versatile and detail-oriented. Dalton brings a meticulous hand to any concept, whether ornate or minimalist.',
-    gallery: [],
-  },
-  {
     name: 'Wolf',
     slug: 'wolf',
     role: 'Tattoo Artist',

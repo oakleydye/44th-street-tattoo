@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { artists } from '@/data/artists'
+import { getGallery } from '@/lib/gallery'
 import Instagram from '@/components/icons/Instagram'
 import ArrowRight from '@/components/icons/ArrowRight'
 
@@ -20,13 +21,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!artist) return {}
 
   return {
-    title: `${artist.name} — ${artist.specialty} | 44th Street Tattoo Logan, UT`,
+    title: `${artist.name} — ${artist.specialty}`,
     description: `${artist.bio} Book with ${artist.name} at 44th Street Tattoo in Logan, Utah. Walk-ins welcome.`,
-    alternates: { canonical: `https://44thstreettattoo.com/artists/${artist.slug}` },
+    alternates: { canonical: `/artists/${artist.slug}` },
     openGraph: {
       title: `${artist.name} | 44th Street Tattoo`,
       description: artist.bio,
-      images: [{ url: `https://44thstreettattoo.com${artist.photo}`, alt: artist.name }],
+      images: [{ url: `${artist.photo}`, alt: artist.name }],
     },
   }
 }
@@ -41,6 +42,7 @@ export default async function ArtistPage({ params }: Props) {
   const next = artists[currentIndex + 1] ?? null
 
   const displayBio = artist.longBio ?? artist.bio
+  const gallery = getGallery(artist.slug)
 
   return (
     <>
@@ -154,10 +156,10 @@ export default async function ArtistPage({ params }: Props) {
             Work
           </h2>
 
-          {artist.gallery.length > 0 ? (
+          {gallery.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-              {artist.gallery.map((src, i) => (
-                <div key={i} className="relative aspect-square overflow-hidden rounded-lg bg-[#1A1A1A] border border-[#2A2A2A]">
+              {gallery.map((src, i) => (
+                <div key={src} className="relative aspect-[4/5] overflow-hidden rounded-lg bg-[#1A1A1A] border border-[#2A2A2A]">
                   <Image
                     src={src}
                     alt={`${artist.name} tattoo work sample ${i + 1}`}
@@ -171,14 +173,14 @@ export default async function ArtistPage({ params }: Props) {
           ) : (
             /*
              * PLACEHOLDER STATE — shown until gallery images are added.
-             * To populate: add photo paths to the `gallery` array in /data/artists.ts
-             * See the comments in that file for instructions.
+             * To populate: drop photos into /public/artists/[slug]/ and run
+             * `npm run gallery`. See /public/artists/README.md.
              */
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div
                   key={i}
-                  className="aspect-square rounded-lg bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center"
+                  className="aspect-[4/5] rounded-lg bg-[#1A1A1A] border border-[#2A2A2A] flex items-center justify-center"
                 >
                   <span
                     className="text-[11px] uppercase tracking-[0.1em] text-[#3A3A3A]"

@@ -1,15 +1,18 @@
 import type { Metadata } from 'next'
 import ArtistCard from '@/components/ArtistCard'
 import { artists } from '@/data/artists'
+import { STYLE_SUMMARY, hasPiercer, numberWord, tattooArtistCount } from '@/lib/site'
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 export const metadata: Metadata = {
   title: 'Tattoo Artists in Logan, UT | Meet Our Roster',
   description:
-    'Meet 12 tattoo artists and a professional piercer at 44th Street Tattoo in Logan, UT. Every style: irezumi, fine line, blackwork, realism & more. Book today.',
+    `Meet ${tattooArtistCount} tattoo artists and a professional piercer at 44th Street Tattoo in Logan, UT. Every style: ${STYLE_SUMMARY}. Book today.`,
   keywords: [
     'tattoo artists Logan Utah',
     'Logan UT tattoo artist roster',
-    'Japanese irezumi artist Utah',
+    'traditional tattoo artist Logan',
     'fine line tattoo artist Logan',
     'blackwork tattoo artist Cache Valley',
     'realism tattoo Logan UT',
@@ -19,22 +22,22 @@ export const metadata: Metadata = {
     'Cache Valley tattoo artists',
   ],
   alternates: {
-    canonical: 'https://44thstreettattoo.com/artists',
+    canonical: '/artists',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://44thstreettattoo.com/artists',
+    url: '/artists',
     siteName: '44th Street Tattoo',
     title: 'Tattoo Artists in Logan, UT | Meet Our Roster — 44th Street Tattoo',
     description:
-      'Meet 12 tattoo artists and a professional piercer at 44th Street Tattoo in Logan, UT. Every style: irezumi, fine line, blackwork, realism & more.',
+      `Meet ${tattooArtistCount} tattoo artists and a professional piercer at 44th Street Tattoo in Logan, UT. Every style: ${STYLE_SUMMARY}.`,
     images: [
       {
-        url: 'https://44thstreettattoo.com/full_team.jpeg',
-        width: 1400,
-        height: 700,
-        alt: 'The 44th Street Tattoo artist roster — Logan, Utah',
+        url: '/shop_exterior.jpeg',
+        width: 838,
+        height: 594,
+        alt: 'The 44th Street Tattoo storefront at 84 W 100 N, Logan, Utah',
       },
     ],
   },
@@ -42,8 +45,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Tattoo Artists in Logan, UT | 44th Street Tattoo',
     description:
-      'Meet 12 tattoo artists and a professional piercer at 44th Street Tattoo in Logan, UT. Every style covered. Walk-ins welcome.',
-    images: ['https://44thstreettattoo.com/full_team.jpeg'],
+      `Meet ${tattooArtistCount} tattoo artists and a professional piercer at 44th Street Tattoo in Logan, UT. Every style covered. Walk-ins welcome.`,
+    images: ['/shop_exterior.jpeg'],
   },
 }
 
@@ -68,7 +71,7 @@ export default function ArtistsPage() {
           className="text-[18px] text-[#A3A3A3] mt-4 max-w-xl mx-auto leading-relaxed"
           style={{ fontFamily: 'var(--font-inter), Arial, sans-serif' }}
         >
-          Twelve artists. One professional piercer. Boundless styles. Each one brings a distinct vision to the chair.
+          {capitalize(numberWord(tattooArtistCount))} artists.{hasPiercer ? ' One professional piercer.' : ''} Boundless styles. Each one brings a distinct vision to the chair.
         </p>
       </section>
 

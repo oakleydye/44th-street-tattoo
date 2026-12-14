@@ -21,6 +21,15 @@ export default function ArtistCarousel() {
         .marquee-track:hover {
           animation-play-state: paused;
         }
+        .marquee-viewport {
+          overflow: hidden;
+        }
+        /* No auto-scroll for people who ask for less motion: let them swipe instead. */
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-track { animation: none; padding: 0 24px; }
+          .marquee-track > [aria-hidden='true'] { display: none; }
+          .marquee-viewport { overflow-x: auto; }
+        }
       `}</style>
 
       {/* Heading */}
@@ -44,7 +53,7 @@ export default function ArtistCarousel() {
       </div>
 
       {/* Overflow clip wrapper */}
-      <div style={{ overflow: 'hidden' }}>
+      <div className="marquee-viewport">
         {/* Scrolling track — width must be max-content for translateX(-50%) to work */}
         <div
           className="marquee-track flex"

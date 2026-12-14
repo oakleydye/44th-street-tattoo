@@ -4,6 +4,7 @@ import './globals.css'
 import NavBar from '@/components/NavBar'
 import Footer from '@/components/Footer'
 import JsonLd from '@/components/JsonLd'
+import { SITE_URL, STYLE_SUMMARY, tattooArtistCount } from '@/lib/site'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | 44th Street Tattoo — Logan, UT',
   },
   description:
-    'Custom tattoos and professional piercings in Logan, UT. 12 artists covering all styles—traditional, realism, blackwork, irezumi, fine line. Walk-ins welcome.',
+    `Custom tattoos and professional piercings in Logan, UT. ${tattooArtistCount} tattoo artists covering ${STYLE_SUMMARY}. Walk-ins welcome.`,
   keywords: [
     'tattoo shop Logan Utah',
     'tattoo studio Logan UT',
@@ -30,31 +31,32 @@ export const metadata: Metadata = {
     'professional piercing Logan Utah',
     'Cache Valley tattoo',
     'Utah State University tattoo shop',
-    'Japanese irezumi Utah',
+    'black and grey realism Logan',
     'fine line tattoo Logan',
     'blackwork tattoo Utah',
     '44th Street Tattoo',
   ],
-  authors: [{ name: '44th Street Tattoo', url: 'https://44thstreettattoo.com' }],
+  metadataBase: new URL(SITE_URL),
+  authors: [{ name: '44th Street Tattoo', url: SITE_URL }],
   creator: '44th Street Tattoo',
   publisher: '44th Street Tattoo',
   alternates: {
-    canonical: 'https://44thstreettattoo.com',
+    canonical: '/',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://44thstreettattoo.com',
+    url: '/',
     siteName: '44th Street Tattoo',
     title: "44th Street Tattoo | Logan, UT's Premier Tattoo & Piercing Studio",
     description:
-      'Custom tattoos and professional piercings in Logan, UT. 12 artists covering all styles—traditional, realism, blackwork, irezumi, fine line. Walk-ins welcome.',
+      `Custom tattoos and professional piercings in Logan, UT. ${tattooArtistCount} tattoo artists covering ${STYLE_SUMMARY}. Walk-ins welcome.`,
     images: [
       {
-        url: 'https://44thstreettattoo.com/full_team.jpeg',
-        width: 1400,
-        height: 700,
-        alt: 'The 44th Street Tattoo crew — Logan, Utah tattoo and piercing studio',
+        url: '/shop_exterior.jpeg',
+        width: 838,
+        height: 594,
+        alt: 'The 44th Street Tattoo storefront at 84 W 100 N, Logan, Utah',
       },
     ],
   },
@@ -62,10 +64,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "44th Street Tattoo | Logan, UT's Premier Tattoo & Piercing Studio",
     description:
-      'Custom tattoos and professional piercings in Logan, UT. 12 artists, all styles. Walk-ins welcome. Mon–Sat 11am–6:30pm.',
-    images: ['https://44thstreettattoo.com/full_team.jpeg'],
-    creator: '@44thstreettattoo',
-    site: '@44thstreettattoo',
+      `Custom tattoos and professional piercings in Logan, UT. ${tattooArtistCount} tattoo artists, all styles. Walk-ins welcome. Mon–Sat 11am–6:30pm.`,
+    images: ['/shop_exterior.jpeg'],
   },
   robots: {
     index: true,

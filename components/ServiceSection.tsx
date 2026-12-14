@@ -90,7 +90,7 @@ export default function ServiceSection() {
                       All Styles
                     </p>
                     <p className="text-[14px] text-[#6B6B6B] mt-1 leading-relaxed" style={{ fontFamily: 'var(--font-inter), Arial, sans-serif' }}>
-                      Traditional &middot; Realism &middot; Blackwork &middot; Japanese &middot; Fine Line &middot; Geometric &middot; Neo-Traditional &middot; Lettering
+                      Traditional &middot; Black &amp; Grey Realism &middot; Neo-Traditional &middot; Illustrative &middot; Fine Line &middot; Floral &middot; Ornamental &middot; Lettering
                     </p>
                   </div>
                 </div>

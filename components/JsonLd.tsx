@@ -1,13 +1,15 @@
+import { SITE_URL, tattooArtistCount } from '@/lib/site'
+
 export default function JsonLd() {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'TattooParlor',
     name: '44th Street Tattoo',
-    url: 'https://44thstreettattoo.com',
+    url: SITE_URL,
     telephone: '+13854329864',
-    image: 'https://44thstreettattoo.com/full_team.jpeg',
+    image: `${SITE_URL}/shop_exterior.jpeg`,
     description:
-      'Custom tattoos and professional piercings in Logan, Utah. 12 tattoo artists specializing in traditional, realism, blackwork, Japanese irezumi, fine line, geometric, neo-traditional, and lettering styles. Walk-ins welcome.',
+      `Custom tattoos and professional piercings in Logan, Utah. ${tattooArtistCount} tattoo artists specializing in traditional, black and grey realism, neo-traditional, illustrative, fine line, floral, ornamental, and lettering styles. Walk-ins welcome.`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: '84 W 100 N',
@@ -63,7 +65,7 @@ export default function JsonLd() {
       'Traditional Tattoos',
       'Realism Tattoos',
       'Blackwork Tattoos',
-      'Japanese Irezumi',
+      'Illustrative Tattoos',
       'Fine Line Tattoos',
       'Geometric Tattoos',
       'Neo-Traditional Tattoos',

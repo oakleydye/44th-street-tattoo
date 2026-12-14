@@ -22,15 +22,18 @@ export default function NavBar() {
   const logoVisible = !isHome || scrolled
 
   useEffect(() => {
-    const threshold = window.innerHeight * 0.8
+    // On the homepage the bar stays clear over the hero; elsewhere it turns solid
+    // as soon as the page moves, so content never scrolls under a see-through bar.
+    const threshold = isHome ? window.innerHeight * 0.8 : 8
 
     const handleScroll = () => {
       setScrolled(window.scrollY > threshold)
     }
 
+    handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [isHome])
 
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -129,6 +132,7 @@ export default function NavBar() {
           pointerEvents: menuOpen ? 'all' : 'none',
         }}
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         <nav className="flex flex-col items-center gap-10">
           {navLinks.map((link, index) => (
@@ -153,8 +157,10 @@ export default function NavBar() {
           className="absolute bottom-12 text-[#6B6B6B] text-[13px] tracking-wider text-center"
           style={{
             opacity: menuOpen ? 1 : 0,
+            transitionProperty: 'opacity',
+            transitionDuration: '300ms',
+            transitionTimingFunction: 'ease',
             transitionDelay: menuOpen ? '400ms' : '0ms',
-            transition: 'opacity 300ms ease',
           }}
         >
           84 W 100 N · Logan, UT 84321

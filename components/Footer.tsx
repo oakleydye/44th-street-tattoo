@@ -32,7 +32,10 @@ export default function Footer() {
               84 W 100 N<br />
               Logan, UT 84321<br />
               <br />
-              (385) 432-9864<br />
+              <a href="tel:13854329864" className="hover:text-[#F5F5F5] transition-colors duration-200">
+                (385) 432-9864
+              </a>
+              <br />
               <br />
               Mon &ndash; Sat &middot; 11am &ndash; 6:30pm
             </p>
@@ -75,7 +78,7 @@ export default function Footer() {
             className="text-[12px] text-[#6B6B6B]"
             style={{ fontFamily: 'var(--font-inter), Arial, sans-serif' }}
           >
-            &copy; 2025 44th Street Tattoo. All rights reserved.
+            &copy; {new Date().getFullYear()} 44th Street Tattoo. All rights reserved.
           </p>
         </div>
       </div>

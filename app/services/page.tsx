@@ -5,7 +5,7 @@ import ServiceSection from '@/components/ServiceSection'
 export const metadata: Metadata = {
   title: 'Tattoo & Piercing Services in Logan, UT | All Styles',
   description:
-    'Custom tattoos, cover-ups, touch-ups & professional piercings in Logan, UT. Traditional, realism, blackwork, fine line, irezumi & more. Walk-ins welcome.',
+    'Custom tattoos, cover-ups, touch-ups & professional piercings in Logan, UT. Traditional, black & grey realism, neo-traditional, fine line & more. Walk-ins welcome.',
   keywords: [
     'custom tattoo services Logan Utah',
     'tattoo cover-up Logan UT',
@@ -13,28 +13,28 @@ export const metadata: Metadata = {
     'traditional tattoo Logan Utah',
     'realism tattoo Utah',
     'blackwork tattoo Logan',
-    'Japanese irezumi tattoo Utah',
+    'neo-traditional tattoo Utah',
     'fine line tattoo Logan UT',
     'geometric tattoo Cache Valley',
     'walk-in tattoo and piercing Logan',
   ],
   alternates: {
-    canonical: 'https://44thstreettattoo.com/services',
+    canonical: '/services',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://44thstreettattoo.com/services',
+    url: '/services',
     siteName: '44th Street Tattoo',
     title: 'Tattoo & Piercing Services in Logan, UT | 44th Street Tattoo',
     description:
-      'Custom tattoos, cover-ups, touch-ups & professional piercings in Logan, UT. Traditional, realism, blackwork, fine line, irezumi & more. Walk-ins welcome.',
+      'Custom tattoos, cover-ups, touch-ups & professional piercings in Logan, UT. Traditional, black & grey realism, neo-traditional, fine line & more. Walk-ins welcome.',
     images: [
       {
-        url: 'https://44thstreettattoo.com/full_team.jpeg',
-        width: 1400,
-        height: 700,
-        alt: '44th Street Tattoo studio team in Logan, Utah',
+        url: '/shop_exterior.jpeg',
+        width: 838,
+        height: 594,
+        alt: 'The 44th Street Tattoo storefront in Logan, Utah',
       },
     ],
   },
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: 'Tattoo & Piercing Services Logan, UT | 44th Street Tattoo',
     description:
       'Custom tattoos, cover-ups, touch-ups & professional piercings in Logan, UT. All styles. Walk-ins welcome. Call (385) 432-9864.',
-    images: ['https://44thstreettattoo.com/full_team.jpeg'],
+    images: ['/shop_exterior.jpeg'],
   },
 }
 
@@ -81,14 +81,14 @@ export default function ServicesPage() {
         aria-label="The 44th Street crew"
       >
         <div className="max-w-7xl mx-auto px-6">
-          <div className="relative max-h-[480px] overflow-hidden rounded-lg">
+          <div className="relative max-w-4xl mx-auto overflow-hidden rounded-lg">
             <Image
-              src="/full_team.jpeg"
-              alt="The full 44th Street Tattoo team — tattoo artists and piercer in Logan, Utah"
-              width={1400}
-              height={700}
-              className="w-full object-cover grayscale-[20%]"
-              style={{ maxHeight: '480px', objectPosition: 'center top' }}
+              src="/shop_exterior.jpeg"
+              alt="The 44th Street Tattoo shop — tattoo artists and piercer in Logan, Utah"
+              width={838}
+              height={594}
+              sizes="(max-width: 896px) 100vw, 896px"
+              className="w-full h-auto grayscale-[20%]"
               priority={false}
             />
             {/* Overlay label */}
@@ -97,7 +97,7 @@ export default function ServicesPage() {
                 className="text-[13px] uppercase tracking-widest text-[#A3A3A3]"
                 style={{ fontFamily: 'var(--font-inter), Arial, sans-serif' }}
               >
-                THE 44TH STREET CREW
+                WELCOME TO 44TH STREET TATTOO — LOGAN, UTAH&rsquo;S PREMIER TATTOO & PIERCING STUDIO
               </p>
             </div>
           </div>

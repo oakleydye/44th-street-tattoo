@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { numberWord, tattooArtistCount } from '@/lib/site'
 
 export default function HeroSection() {
   const [phase, setPhase] = useState(0)
@@ -44,7 +45,7 @@ export default function HeroSection() {
   }
 
   const stats = [
-    { val: '13', label: 'Artists' },
+    { val: String(tattooArtistCount), label: 'Artists' },
     { val: 'All', label: 'Styles' },
     { val: 'Mon–Sat', label: '11am – 6:30pm' },
     { val: 'Logan', label: 'Utah' },
@@ -52,7 +53,7 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-screen flex flex-col overflow-hidden bg-[#0A0A0A]" aria-label="Hero">
-      {/* Background: team photo, grayscale */}
+      {/* Background: oversized logo, grayscale */}
       <Image
         src="/logo_white.png"
         fill
@@ -130,7 +131,7 @@ export default function HeroSection() {
                   fontStyle: 'italic',
                 }}
               >
-                Thirteen artists. Every style. One studio built on craft.
+                {numberWord(tattooArtistCount).charAt(0).toUpperCase() + numberWord(tattooArtistCount).slice(1)} artists. Every style. One studio built on craft.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link

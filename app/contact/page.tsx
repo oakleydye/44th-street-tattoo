@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import ContactSection from '@/components/ContactSection'
 
 export const metadata: Metadata = {
-  title: 'Contact & Hours | Tattoo Shop Logan, UT — 44th Street Tattoo',
+  title: 'Contact & Hours | Tattoo Shop in Logan, UT',
   description:
     'Visit 44th Street Tattoo at 84 W 100 N, Logan, UT 84321. Call (385) 432-9864. Open Mon–Sat 11am–6:30pm. Walk-ins welcome for tattoos and piercings.',
   keywords: [
@@ -18,22 +18,22 @@ export const metadata: Metadata = {
     'tattoo shop open Saturday Logan',
   ],
   alternates: {
-    canonical: 'https://44thstreettattoo.com/contact',
+    canonical: '/contact',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://44thstreettattoo.com/contact',
+    url: '/contact',
     siteName: '44th Street Tattoo',
-    title: 'Contact & Hours | Tattoo Shop Logan, UT — 44th Street Tattoo',
+    title: 'Contact & Hours | Tattoo Shop in Logan, UT',
     description:
       'Visit 44th Street Tattoo at 84 W 100 N, Logan, UT 84321. Open Mon–Sat 11am–6:30pm. Walk-ins welcome for tattoos and piercings.',
     images: [
       {
-        url: 'https://44thstreettattoo.com/full_team.jpeg',
-        width: 1400,
-        height: 700,
-        alt: '44th Street Tattoo studio — 84 W 100 N, Logan, Utah',
+        url: '/shop_exterior.jpeg',
+        width: 838,
+        height: 594,
+        alt: 'The 44th Street Tattoo storefront at 84 W 100 N, Logan, Utah',
       },
     ],
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: 'Contact & Hours | 44th Street Tattoo — Logan, UT',
     description:
       '84 W 100 N, Logan, UT 84321. Call (385) 432-9864. Open Mon–Sat 11am–6:30pm. Walk-ins welcome.',
-    images: ['https://44thstreettattoo.com/full_team.jpeg'],
+    images: ['/shop_exterior.jpeg'],
   },
 }
 

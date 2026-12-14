@@ -36,16 +36,3 @@ body {
 * {
   box-sizing: border-box;
 }
-
-@keyframes scroll-left {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.carousel-track {
-  animation: scroll-left 5s linear infinite;
-}
-
-.carousel-track:hover {
-  animation-play-state: paused;
-}

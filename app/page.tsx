@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import HeroSection from '@/components/HeroSection'
 import ArtistCarousel from '@/components/ArtistCarousel'
 import TravisBarkerFeature from '@/components/TravisBarkerFeature'
+import { STYLE_SUMMARY, hasPiercer, tattooArtistCount } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: "44th Street Tattoo | Premier Tattoo Shop in Logan, UT",
   description:
-    'Logan, Utah\'s top-rated tattoo and piercing studio. 12 artists, all styles: traditional, realism, irezumi, fine line & more. Walk-ins welcome. Call (385) 432-9864.',
+    `Logan, Utah's top-rated tattoo and piercing studio. ${tattooArtistCount} tattoo artists, all styles: ${STYLE_SUMMARY}. Walk-ins welcome. Call (385) 432-9864.`,
   keywords: [
     'tattoo shop Logan Utah',
     'best tattoo studio Logan UT',
@@ -21,22 +21,22 @@ export const metadata: Metadata = {
     'fine line tattoo Cache Valley',
   ],
   alternates: {
-    canonical: 'https://44thstreettattoo.com',
+    canonical: '/',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://44thstreettattoo.com',
+    url: '/',
     siteName: '44th Street Tattoo',
     title: "44th Street Tattoo | Premier Tattoo Shop in Logan, UT",
     description:
-      'Logan, Utah\'s top-rated tattoo and piercing studio. 12 artists, all styles: traditional, realism, irezumi, fine line & more. Walk-ins welcome.',
+      `Logan, Utah's top-rated tattoo and piercing studio. ${tattooArtistCount} tattoo artists, all styles: ${STYLE_SUMMARY}. Walk-ins welcome.`,
     images: [
       {
-        url: 'https://44thstreettattoo.com/full_team.jpeg',
-        width: 1400,
-        height: 700,
-        alt: 'The 44th Street Tattoo crew — Logan, Utah tattoo and piercing studio',
+        url: '/shop_exterior.jpeg',
+        width: 838,
+        height: 594,
+        alt: 'The 44th Street Tattoo storefront at 84 W 100 N, Logan, Utah',
       },
     ],
   },
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "44th Street Tattoo | Premier Tattoo Shop in Logan, UT",
     description:
-      'Logan, Utah\'s top-rated tattoo and piercing studio. 12 artists, all styles. Walk-ins welcome. Call (385) 432-9864.',
-    images: ['https://44thstreettattoo.com/full_team.jpeg'],
+      `Logan, Utah's top-rated tattoo and piercing studio. ${tattooArtistCount} tattoo artists, all styles. Walk-ins welcome. Call (385) 432-9864.`,
+    images: ['/shop_exterior.jpeg'],
   },
 }
 
@@ -68,7 +68,7 @@ export default function HomePage() {
             className="text-[18px] text-[#A3A3A3] leading-relaxed"
             style={{ fontFamily: 'var(--font-inter), Arial, sans-serif' }}
           >
-            44th Street Tattoo is a studio built on precision, vision, and respect for the art form. Housed in Logan and staffed by 12 tattoo artists and a professional piercer, we specialize in everything from intricate irezumi to fine-line ethereal work. Walk in, book a session, or start a conversation&mdash;we&rsquo;re here to make your mark.
+            44th Street Tattoo is a studio built on precision, vision, and respect for the art form. Housed in Logan and staffed by {tattooArtistCount} tattoo artists{hasPiercer ? ' and a professional piercer' : ''}, we cover everything from bold traditional and black and grey realism to delicate fine-line work. Walk in, book a session, or start a conversation&mdash;we&rsquo;re here to make your mark.
           </p>
         </div>
       </section>
